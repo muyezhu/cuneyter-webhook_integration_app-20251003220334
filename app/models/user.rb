@@ -18,4 +18,12 @@ class User < ApplicationRecord
   has_many :sessions, inverse_of: :user, dependent: :destroy
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  validates :email_address,
+    format: { with: URI::MailTo::EMAIL_REGEXP },
+    presence: true,
+    uniqueness: true
+
+  validates :password,
+    length: { minimum: 8 }
 end
