@@ -18,4 +18,21 @@ class User < ApplicationRecord
   has_many :sessions, inverse_of: :user, dependent: :destroy
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  # Email validations
+  validates :email_address, presence: true,
+                           uniqueness: { case_sensitive: false },
+                           format: { 
+                             with: URI::MailTo::EMAIL_REGEXP,
+                             message: "must be a valid email address"
+                           }
+  
+  # Password validations
+  # BCrypt has a maximum password length of 72 bytes
+  validates :password, length: { 
+    minimum: 8, 
+    maximum: 72,
+    too_short: "must be at least %{count} characters",
+    too_long: "must be at most %{count} characters"
+  }, if: :password_digest_changed?
 end

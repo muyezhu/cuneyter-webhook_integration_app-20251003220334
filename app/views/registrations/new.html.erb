@@ -10,16 +10,23 @@
   <h1 class="font-bold text-4xl">Sign up</h1>
 
   <%= form_with model: @user, url: registration_url, class: "contents" do |form| %>
+    <%= render 'shared/error_messages', object: @user %>
     <div class="my-5">
-      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full" %>
+      <%= form.label :email_address, "Email address", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: field_class(@user, :email_address, "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full") %>
+      <%= field_error_message(@user, :email_address) %>
     </div>
 
     <div class="my-5">
-      <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full" %>
+      <%= form.label :password, "Password", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password (minimum 8 characters)", maxlength: 72, class: field_class(@user, :password, "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full") %>
+      <%= field_error_message(@user, :password) %>
     </div>
 
     <div class="my-5">
-      <%= form.password_field :password_confirmation, required: true, autocomplete: "current-password", placeholder: "Confirm your password", maxlength: 72, class: "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full" %>
+      <%= form.label :password_confirmation, "Confirm password", class: "block text-sm font-medium text-gray-700" %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "current-password", placeholder: "Confirm your password", maxlength: 72, class: field_class(@user, :password_confirmation, "block shadow rounded-md border border-gray-400 outline-none px-3 py-2 mt-2 w-full") %>
+      <%= field_error_message(@user, :password_confirmation) %>
     </div>
 
     <div class="col-span-6 sm:flex sm:items-center sm:gap-4">

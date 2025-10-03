@@ -32,3 +32,23 @@ en:
   passwords_mailer:
     reset:
       subject: "Reset your password"
+  activerecord:
+    attributes:
+      user:
+        email_address: "Email address"
+        password: "Password"
+        password_confirmation: "Password confirmation"
+    errors:
+      models:
+        user:
+          attributes:
+            email_address:
+              blank: "can't be blank"
+              taken: "has already been taken"
+              invalid: "must be a valid email address"
+            password:
+              blank: "can't be blank"
+              too_short: "must be at least %{count} characters"
+              too_long: "must be at most %{count} characters"
+            password_confirmation:
+              confirmation: "doesn't match Password"
